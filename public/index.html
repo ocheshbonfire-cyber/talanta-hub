@@ -669,6 +669,7 @@
         <div class="login-box">
             <div class="login-logo">
                 <div class="logo-text">Talanta Hub</div>
+                <p style="margin-top: 10px; color: #6b7280; font-size: 14px;">Showcase Your Talent</p>
             </div>
             
             <div id="loginForm">
@@ -683,9 +684,6 @@
                 <button class="login-btn" onclick="login()">Login</button>
                 <div class="switch-auth">
                     Don't have an account? <a onclick="showRegister()">Register</a>
-                </div>
-                <div style="margin-top: 15px; font-size: 12px; color: #9ca3af; text-align: center;">
-                    Demo: admin@talantahub.com / admin123
                 </div>
             </div>
             
@@ -702,7 +700,11 @@
                     <label>Password</label>
                     <input type="password" id="registerPassword" placeholder="Create a password">
                 </div>
-                <button class="login-btn" onclick="register()">Register</button>
+                <div class="form-group">
+                    <label>Bio (Optional)</label>
+                    <textarea id="registerBio" rows="3" placeholder="Tell us about yourself and your creative journey..."></textarea>
+                </div>
+                <button class="login-btn" onclick="register()">Create Account</button>
                 <div class="switch-auth">
                     Already have an account? <a onclick="showLogin()">Login</a>
                 </div>
@@ -870,7 +872,7 @@
                     
                     showNotification(`Welcome back, ${currentUser.name}!`, 'success');
                 } else {
-                    showNotification(data.error || 'Login failed', 'error');
+                    showNotification(data.error || 'Login failed. Please check your credentials.', 'error');
                 }
             } catch (error) {
                 showNotification('Network error. Please try again.', 'error');
@@ -881,9 +883,15 @@
             const name = document.getElementById('registerName').value;
             const email = document.getElementById('registerEmail').value;
             const password = document.getElementById('registerPassword').value;
+            const bio = document.getElementById('registerBio').value;
 
             if (!name || !email || !password) {
-                showNotification('Please fill in all fields', 'error');
+                showNotification('Please fill in all required fields', 'error');
+                return;
+            }
+
+            if (password.length < 6) {
+                showNotification('Password must be at least 6 characters', 'error');
                 return;
             }
 
@@ -891,7 +899,7 @@
                 const response = await fetch('/api/auth/register', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ name, email, password })
+                    body: JSON.stringify({ name, email, password, bio })
                 });
 
                 const data = await response.json();
@@ -909,9 +917,9 @@
                     loadHomeContent();
                     showSection('home');
                     
-                    showNotification(`Welcome to Talanta Hub, ${name}!`, 'success');
+                    showNotification(`Welcome to Talanta Hub, ${name}! Start sharing your creativity!`, 'success');
                 } else {
-                    showNotification(data.error || 'Registration failed', 'error');
+                    showNotification(data.error || 'Registration failed. Email may already exist.', 'error');
                 }
             } catch (error) {
                 showNotification('Network error. Please try again.', 'error');
@@ -926,6 +934,10 @@
             document.getElementById('platformContainer').style.display = 'none';
             document.getElementById('loginContainer').style.display = 'flex';
             showLogin();
+            
+            // Clear form fields
+            document.getElementById('loginEmail').value = '';
+            document.getElementById('loginPassword').value = '';
             
             showNotification('Logged out successfully', 'success');
         }
@@ -1038,7 +1050,7 @@
                                 <div class="profile-stat-label">Following</div>
                             </div>
                         </div>
-                        <div class="profile-bio">${data.user.bio || 'No bio yet'}</div>
+                        <div class="profile-bio">${data.user.bio || 'No bio yet. Tell us about your creative journey!'}</div>
                     </div>
                 `;
 
@@ -1055,7 +1067,7 @@
             container.innerHTML = '';
             
             if (contentItems.length === 0) {
-                container.innerHTML = '<p style="text-align: center; padding: 40px; color: #6b7280;">No content yet</p>';
+                container.innerHTML = '<p style="text-align: center; padding: 40px; color: #6b7280;">No content yet. Be the first to share your creativity!</p>';
                 return;
             }
             
@@ -1114,11 +1126,18 @@
                     <img src="${comment.author?.avatar || 'https://via.placeholder.com/30'}" alt="${comment.author?.name}" class="comment-avatar">
                     <div class="comment-content">
                         <div class="comment-author">${comment.author?.name || 'User'}</div>
-                        <div class="comment-text">${comment.text}</div>
+                        <div class="comment-text">${escapeHtml(comment.text)}</div>
                         <div class="comment-time">${timeAgo(comment.createdAt)}</div>
                     </div>
                 </div>
             `).join('');
+        }
+
+        // Helper function to escape HTML
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
         }
 
         async function toggleLike(contentId, element) {
@@ -1193,8 +1212,8 @@
                         <div class="comment-item">
                             <img src="${currentUser.avatar}" alt="${currentUser.name}" class="comment-avatar">
                             <div class="comment-content">
-                                <div class="comment-author">${currentUser.name}</div>
-                                <div class="comment-text">${text}</div>
+                                <div class="comment-author">${escapeHtml(currentUser.name)}</div>
+                                <div class="comment-text">${escapeHtml(text)}</div>
                                 <div class="comment-time">just now</div>
                             </div>
                         </div>
@@ -1223,6 +1242,13 @@
         function handleFileSelect(event) {
             const file = event.target.files[0];
             if (file) {
+                // Check file size (100MB limit)
+                if (file.size > 100 * 1024 * 1024) {
+                    showNotification('File too large. Maximum size is 100MB', 'error');
+                    event.target.value = '';
+                    return;
+                }
+                
                 selectedFile = file;
                 
                 const preview = document.getElementById('filePreview');
@@ -1234,6 +1260,13 @@
                         preview.innerHTML = `<img src="${e.target.result}" class="preview-image" alt="Preview">`;
                     };
                     reader.readAsDataURL(file);
+                } else if (file.type.startsWith('video/')) {
+                    preview.innerHTML = `
+                        <div style="padding: 20px; background: #f3f4f6; border-radius: 10px;">
+                            <div>🎬 Video: ${file.name}</div>
+                            <div style="font-size: 12px; color: #6b7280; margin-top: 5px;">${(file.size / 1024 / 1024).toFixed(2)} MB</div>
+                        </div>
+                    `;
                 } else {
                     preview.innerHTML = `
                         <div style="padding: 20px; background: #f3f4f6; border-radius: 10px;">
@@ -1252,7 +1285,7 @@
             }
 
             if (!selectedFile) {
-                showNotification('Please select a file', 'error');
+                showNotification('Please select a file to upload', 'error');
                 return;
             }
 
@@ -1262,7 +1295,7 @@
             const tags = document.getElementById('uploadTags').value;
 
             if (!title || !description) {
-                showNotification('Please fill in all fields', 'error');
+                showNotification('Please fill in title and description', 'error');
                 return;
             }
 
@@ -1275,7 +1308,7 @@
 
             try {
                 const token = localStorage.getItem('token');
-                showNotification('Uploading...', 'info');
+                showNotification('Uploading... Please wait', 'info');
                 
                 const response = await fetch('/api/content', {
                     method: 'POST',
@@ -1304,7 +1337,7 @@
                     loadHomeContent();
                     showSection('explore');
                 } else {
-                    showNotification(data.error || 'Upload failed', 'error');
+                    showNotification(data.error || 'Upload failed. Please try again.', 'error');
                 }
             } catch (error) {
                 console.error('Upload error:', error);
@@ -1321,7 +1354,8 @@
             if (seconds < 60) return 'just now';
             if (seconds < 3600) return Math.floor(seconds / 60) + ' minutes ago';
             if (seconds < 86400) return Math.floor(seconds / 3600) + ' hours ago';
-            return Math.floor(seconds / 86400) + ' days ago';
+            if (seconds < 604800) return Math.floor(seconds / 86400) + ' days ago';
+            return Math.floor(seconds / 604800) + ' weeks ago';
         }
 
         function showSection(sectionId) {
