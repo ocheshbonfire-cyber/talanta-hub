@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talanta Hub - Creative Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        /* Login Container */
+        .login-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.5s ease;
+        }
+
+        .login-box {
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 450px;
+            animation: floatIn 0.8s ease;
+        }
+
+        @keyframes floatIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .login-logo {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo-text {
+            font-size: 36px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #4b5563;
+            font-weight: 500;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .switch-auth {
+            text-align: center;
+            margin-top: 20px;
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .switch-auth a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .switch-auth a:hover {
+            text-decoration: underline;
+        }
+
+        /* Platform Container */
+        .platform-container {
+            display: none;
+            min-height: 100vh;
+            background: #f3f4f6;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-logo {
+            font-size: 24px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #4b5563;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-link:hover {
+            background: #f3f4f6;
+            color: #667eea;
+        }
+
+        .nav-link.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #667eea;
+            cursor: pointer;
+        }
+
+        .user-name {
+            font-weight: 500;
+            color: #4b5563;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1200px;
+            margin: 100px auto 40px;
+            padding: 0 20px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            text-align: center;
+            padding: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .hero-title {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        /* Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .content-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .content-media {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+            background: #f3f4f6;
+        }
+
+        .content-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: rgba(102, 126, 234, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .play-button:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        .content-info {
+            padding: 20px;
+        }
+
+        .content-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #1f2937;
+        }
+
+        .content-author {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            cursor: pointer;
+        }
+
+        .author-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .author-name {
+            color: #667eea;
+            font-weight: 500;
+        }
+
+        .content-stats {
+            display: flex;
+            gap: 20px;
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .content-stats span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .content-stats span:hover {
+            color: #667eea;
+        }
+
+        .content-stats span.liked {
+            color: #ef4444;
+        }
+
+        /* Comments Section */
+        .comments-section {
+            padding: 20px;
+            border-top: 1px solid #e5e7eb;
+            background: #f9fafb;
+            display: none;
+        }
+
+        .comments-section.show {
+            display: block;
+        }
+
+        .comments-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .comments-title {
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        .close-comments {
+            background: none;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            color: #6b7280;
+        }
+
+        .comments-list {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+        }
+
+        .comment-item {
+            display: flex;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .comment-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .comment-content {
+            flex: 1;
+        }
+
+        .comment-author {
+            font-weight: 600;
+            color: #1f2937;
+            font-size: 14px;
+            margin-bottom: 3px;
+        }
+
+        .comment-text {
+            color: #4b5563;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 3px;
+        }
+
+        .comment-time {
+            color: #9ca3af;
+            font-size: 12px;
+        }
+
+        .comment-input-area {
+            display: flex;
+            gap: 10px;
+        }
+
+        .comment-input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .comment-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .comment-submit {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .comment-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        /* Upload Area */
+        .upload-area {
+            border: 2px dashed #667eea;
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 20px;
+            cursor: pointer;
+            background: #f9fafb;
+            transition: all 0.3s;
+        }
+
+        .upload-area:hover {
+            background: #f3f4f6;
+        }
+
+        .upload-icon {
+            font-size: 48px;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .preview-image {
+            max-width: 100%;
+            max-height: 200px;
+            margin-top: 10px;
+            border-radius: 10px;
+        }
+
+        /* Profile Section */
+        .profile-header {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .profile-avatar-large {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #667eea;
+        }
+
+        .profile-info {
+            flex: 1;
+        }
+
+        .profile-name {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #1f2937;
+        }
+
+        .profile-email {
+            color: #6b7280;
+            margin-bottom: 20px;
+        }
+
+        .profile-stats {
+            display: flex;
+            gap: 40px;
+        }
+
+        .profile-stat {
+            text-align: center;
+        }
+
+        .profile-stat-number {
+            font-size: 28px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .profile-stat-label {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .profile-bio {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f9fafb;
+            border-radius: 10px;
+            color: #4b5563;
+            line-height: 1.6;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: slideIn 0.3s ease;
+            z-index: 1100;
+        }
+
+        .notification.success { border-left: 4px solid #10b981; }
+        .notification.error { border-left: 4px solid #ef4444; }
+        .notification.info { border-left: 4px solid #667eea; }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Loading Spinner */
+        .loading {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f4f6;
+            border-top-color: #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 32px;
+            }
+            
+            .hero-stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .profile-stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginContainer" class="login-container">
+        <div class="login-box">
+            <div class="login-logo">
+                <div class="logo-text">Talanta Hub</div>
+            </div>
+            
+            <div id="loginForm">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="loginEmail" placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password">
+                </div>
+                <button class="login-btn" onclick="login()">Login</button>
+                <div class="switch-auth">
+                    Don't have an account? <a onclick="showRegister()">Register</a>
+                </div>
+                <div style="margin-top: 15px; font-size: 12px; color: #9ca3af; text-align: center;">
+                    Demo: admin@talantahub.com / admin123
+                </div>
+            </div>
+            
+            <div id="registerForm" style="display: none;">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="registerName" placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="registerEmail" placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="registerPassword" placeholder="Create a password">
+                </div>
+                <button class="login-btn" onclick="register()">Register</button>
+                <div class="switch-auth">
+                    Already have an account? <a onclick="showLogin()">Login</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Platform Container -->
+    <div id="platformContainer" class="platform-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-logo" onclick="showSection('home')">Talanta Hub</div>
+                <div class="nav-links">
+                    <a class="nav-link active" onclick="showSection('home')">Home</a>
+                    <a class="nav-link" onclick="showSection('explore')">Explore</a>
+                    <a class="nav-link" onclick="showSection('creators')">Creators</a>
+                    <a class="nav-link" onclick="showSection('profile')">Profile</a>
+                    <a class="nav-link" onclick="showSection('upload')">Upload</a>
+                    <a class="nav-link" onclick="logout()">Logout</a>
+                </div>
+                <div class="user-menu">
+                    <span class="user-name" id="headerUserName">Guest</span>
+                    <img id="headerAvatar" class="user-avatar" src="https://via.placeholder.com/40" alt="Avatar">
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Home Section -->
+            <section id="home" class="section active">
+                <div class="hero-section">
+                    <h1 class="hero-title">Welcome to Talanta Hub</h1>
+                    <p class="hero-subtitle">Showcase your talent, connect with creators, and discover amazing content</p>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <div class="stat-number" id="totalUsers">0</div>
+                            <div class="stat-label">Creators</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="totalContent">0</div>
+                            <div class="stat-label">Creations</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="totalLikes">0</div>
+                            <div class="stat-label">Likes</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <h2>Recent Creations</h2>
+                <div id="homeContentGrid" class="content-grid"></div>
+            </section>
+
+            <!-- Explore Section -->
+            <section id="explore" class="section">
+                <h2>Explore Creations</h2>
+                <div id="exploreContentGrid" class="content-grid"></div>
+            </section>
+
+            <!-- Creators Section -->
+            <section id="creators" class="section">
+                <h2>Featured Creators</h2>
+                <div id="creatorsGrid" class="content-grid"></div>
+            </section>
+
+            <!-- Profile Section -->
+            <section id="profile" class="section">
+                <div id="profileHeader" class="profile-header"></div>
+                <h2>My Creations</h2>
+                <div id="profileContentGrid" class="content-grid"></div>
+            </section>
+
+            <!-- Upload Section -->
+            <section id="upload" class="section">
+                <div style="max-width: 600px; margin: 0 auto;">
+                    <h2 style="margin-bottom: 30px;">Upload New Content</h2>
+                    
+                    <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+                        <div class="upload-icon">📁</div>
+                        <div>Click to select a file</div>
+                        <div style="font-size: 12px; color: #6b7280; margin-top: 10px;">
+                            Supports: images, videos (Max: 100MB)
+                        </div>
+                    </div>
+                    
+                    <input type="file" id="fileInput" class="file-input" accept="image/*,video/*" onchange="handleFileSelect(event)">
+                    
+                    <div id="filePreview" style="display: none; margin-bottom: 20px;"></div>
+                    
+                    <div class="form-group">
+                        <label>Title</label>
+                        <input type="text" id="uploadTitle" placeholder="Enter a descriptive title">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="uploadDescription" rows="4" placeholder="Describe your content"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="uploadCategory">
+                            <option value="art">🎨 Art</option>
+                            <option value="music">🎵 Music</option>
+                            <option value="photography">📸 Photography</option>
+                            <option value="video">🎬 Video</option>
+                            <option value="design">✨ Design</option>
+                            <option value="other">🎯 Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Tags (comma separated)</label>
+                        <input type="text" id="uploadTags" placeholder="art, creative, design">
+                    </div>
+                    
+                    <button class="login-btn" onclick="uploadContent()">Upload Content</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification" style="display: none;"></div>
+
+    <script>
+        const API_URL = '';
+        let currentUser = null;
+        let allContent = [];
+
+        // ============ AUTH FUNCTIONS ============
+
+        async function login() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            if (!email || !password) {
+                showNotification('Please fill in all fields', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    localStorage.setItem('token', data.token);
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    currentUser = data.user;
+                    
+                    document.getElementById('loginContainer').style.display = 'none';
+                    document.getElementById('platformContainer').style.display = 'block';
+                    
+                    updateHeader();
+                    loadStats();
+                    loadHomeContent();
+                    showSection('home');
+                    
+                    showNotification(`Welcome back, ${currentUser.name}!`, 'success');
+                } else {
+                    showNotification(data.error || 'Login failed', 'error');
+                }
+            } catch (error) {
+                showNotification('Network error. Please try again.', 'error');
+            }
+        }
+
+        async function register() {
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+
+            if (!name || !email || !password) {
+                showNotification('Please fill in all fields', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    localStorage.setItem('token', data.token);
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    currentUser = data.user;
+                    
+                    document.getElementById('loginContainer').style.display = 'none';
+                    document.getElementById('platformContainer').style.display = 'block';
+                    
+                    updateHeader();
+                    loadStats();
+                    loadHomeContent();
+                    showSection('home');
+                    
+                    showNotification(`Welcome to Talanta Hub, ${name}!`, 'success');
+                } else {
+                    showNotification(data.error || 'Registration failed', 'error');
+                }
+            } catch (error) {
+                showNotification('Network error. Please try again.', 'error');
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            currentUser = null;
+            
+            document.getElementById('platformContainer').style.display = 'none';
+            document.getElementById('loginContainer').style.display = 'flex';
+            showLogin();
+            
+            showNotification('Logged out successfully', 'success');
+        }
+
+        function showLogin() {
+            document.getElementById('loginForm').style.display = 'block';
+            document.getElementById('registerForm').style.display = 'none';
+        }
+
+        function showRegister() {
+            document.getElementById('loginForm').style.display = 'none';
+            document.getElementById('registerForm').style.display = 'block';
+        }
+
+        function updateHeader() {
+            if (currentUser) {
+                document.getElementById('headerUserName').textContent = currentUser.name;
+                document.getElementById('headerAvatar').src = currentUser.avatar || 'https://via.placeholder.com/40';
+            }
+        }
+
+        // ============ CONTENT FUNCTIONS ============
+
+        async function loadStats() {
+            try {
+                const response = await fetch('/api/stats');
+                const stats = await response.json();
+                document.getElementById('totalUsers').textContent = stats.totalUsers;
+                document.getElementById('totalContent').textContent = stats.totalContent;
+                document.getElementById('totalLikes').textContent = stats.totalLikes;
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+
+        async function loadHomeContent() {
+            try {
+                const response = await fetch('/api/content?limit=6');
+                const data = await response.json();
+                allContent = data.content;
+                displayContent(data.content, 'homeContentGrid');
+            } catch (error) {
+                console.error('Error loading home content:', error);
+            }
+        }
+
+        async function loadExploreContent() {
+            try {
+                const response = await fetch('/api/content');
+                const data = await response.json();
+                displayContent(data.content, 'exploreContentGrid');
+            } catch (error) {
+                console.error('Error loading explore content:', error);
+            }
+        }
+
+        async function loadCreators() {
+            try {
+                const response = await fetch('/api/users');
+                const data = await response.json();
+                const container = document.getElementById('creatorsGrid');
+                container.innerHTML = '';
+
+                data.users.slice(0, 6).forEach(user => {
+                    const card = document.createElement('div');
+                    card.className = 'content-card';
+                    card.innerHTML = `
+                        <div class="content-media">
+                            <img src="${user.avatar}" alt="${user.name}">
+                        </div>
+                        <div class="content-info">
+                            <h3 class="content-title">${user.name}</h3>
+                            <div class="content-stats" style="justify-content: center;">
+                                <span>👥 ${user.stats?.followersCount || 0}</span>
+                                <span>🎨 ${user.stats?.contentCount || 0}</span>
+                            </div>
+                            <p style="margin-top: 10px; color: #6b7280; font-size: 14px;">${user.bio || ''}</p>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+            } catch (error) {
+                console.error('Error loading creators:', error);
+            }
+        }
+
+        async function loadProfile() {
+            if (!currentUser) return;
+
+            try {
+                const response = await fetch(`/api/users/${currentUser.id}`);
+                const data = await response.json();
+
+                document.getElementById('profileHeader').innerHTML = `
+                    <img src="${data.user.avatar}" alt="${data.user.name}" class="profile-avatar-large">
+                    <div class="profile-info">
+                        <h1 class="profile-name">${data.user.name}</h1>
+                        <div class="profile-email">${data.user.email}</div>
+                        <div class="profile-stats">
+                            <div class="profile-stat">
+                                <div class="profile-stat-number">${data.user.stats?.contentCount || 0}</div>
+                                <div class="profile-stat-label">Creations</div>
+                            </div>
+                            <div class="profile-stat">
+                                <div class="profile-stat-number">${data.user.stats?.followersCount || 0}</div>
+                                <div class="profile-stat-label">Followers</div>
+                            </div>
+                            <div class="profile-stat">
+                                <div class="profile-stat-number">${data.user.stats?.followingCount || 0}</div>
+                                <div class="profile-stat-label">Following</div>
+                            </div>
+                        </div>
+                        <div class="profile-bio">${data.user.bio || 'No bio yet'}</div>
+                    </div>
+                `;
+
+                displayContent(data.content, 'profileContentGrid');
+            } catch (error) {
+                console.error('Error loading profile:', error);
+            }
+        }
+
+        function displayContent(contentItems, containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            
+            container.innerHTML = '';
+            
+            if (contentItems.length === 0) {
+                container.innerHTML = '<p style="text-align: center; padding: 40px; color: #6b7280;">No content yet</p>';
+                return;
+            }
+            
+            contentItems.forEach(item => {
+                const isLiked = item.likes?.includes(currentUser?.id);
+                const card = document.createElement('div');
+                card.className = 'content-card';
+                
+                card.innerHTML = `
+                    <div class="content-media">
+                        <img src="${item.mediaUrl}" alt="${item.title}">
+                        ${item.mediaType === 'video' ? '<div class="play-button" onclick="window.open(\'' + item.mediaUrl + '\', \'_blank\')">▶</div>' : ''}
+                    </div>
+                    <div class="content-info">
+                        <h3 class="content-title">${item.title}</h3>
+                        <div class="content-author">
+                            <img src="${item.author?.avatar || 'https://via.placeholder.com/30'}" alt="${item.author?.name}" class="author-avatar">
+                            <span class="author-name">${item.author?.name || 'Unknown'}</span>
+                        </div>
+                        <div class="content-stats">
+                            <span class="${isLiked ? 'liked' : ''}" onclick="toggleLike('${item.id}', this)">
+                                ❤️ <span class="like-count">${item.likesCount || 0}</span>
+                            </span>
+                            <span onclick="toggleComments('${item.id}')">
+                                💬 <span>${item.commentsCount || 0}</span>
+                            </span>
+                            <span>👁️ ${item.views || 0}</span>
+                        </div>
+                    </div>
+                    <div class="comments-section" id="comments-${item.id}">
+                        <div class="comments-header">
+                            <span class="comments-title">Comments (${item.comments?.length || 0})</span>
+                            <button class="close-comments" onclick="toggleComments('${item.id}')">×</button>
+                        </div>
+                        <div class="comments-list" id="comments-list-${item.id}">
+                            ${renderComments(item.comments || [])}
+                        </div>
+                        <div class="comment-input-area">
+                            <input type="text" class="comment-input" id="comment-input-${item.id}" placeholder="Add a comment..." ${!currentUser ? 'disabled' : ''}>
+                            <button class="comment-submit" onclick="addComment('${item.id}')" ${!currentUser ? 'disabled' : ''}>Post</button>
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(card);
+            });
+        }
+
+        function renderComments(comments) {
+            if (!comments || comments.length === 0) {
+                return '<p style="color: #999; text-align: center; padding: 20px;">No comments yet. Be the first to comment!</p>';
+            }
+            
+            return comments.map(comment => `
+                <div class="comment-item">
+                    <img src="${comment.author?.avatar || 'https://via.placeholder.com/30'}" alt="${comment.author?.name}" class="comment-avatar">
+                    <div class="comment-content">
+                        <div class="comment-author">${comment.author?.name || 'User'}</div>
+                        <div class="comment-text">${comment.text}</div>
+                        <div class="comment-time">${timeAgo(comment.createdAt)}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function toggleLike(contentId, element) {
+            if (!currentUser) {
+                showNotification('Please login to like content', 'error');
+                return;
+            }
+
+            try {
+                const token = localStorage.getItem('token');
+                const response = await fetch(`/api/content/${contentId}/like`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                const data = await response.json();
+                
+                if (response.ok) {
+                    const countSpan = element.querySelector('.like-count');
+                    const currentCount = parseInt(countSpan.textContent);
+                    countSpan.textContent = data.liked ? currentCount + 1 : currentCount - 1;
+                    element.classList.toggle('liked', data.liked);
+                }
+            } catch (error) {
+                console.error('Error toggling like:', error);
+                showNotification('Error liking content', 'error');
+            }
+        }
+
+        function toggleComments(contentId) {
+            const commentsSection = document.getElementById(`comments-${contentId}`);
+            if (commentsSection) {
+                commentsSection.classList.toggle('show');
+            }
+        }
+
+        async function addComment(contentId) {
+            if (!currentUser) {
+                showNotification('Please login to comment', 'error');
+                return;
+            }
+
+            const input = document.getElementById(`comment-input-${contentId}`);
+            const text = input.value.trim();
+
+            if (!text) {
+                showNotification('Please enter a comment', 'error');
+                return;
+            }
+
+            try {
+                const token = localStorage.getItem('token');
+                const response = await fetch(`/api/content/${contentId}/comments`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ text })
+                });
+
+                const newComment = await response.json();
+
+                if (response.ok) {
+                    input.value = '';
+                    
+                    const commentsList = document.getElementById(`comments-list-${contentId}`);
+                    const newCommentHtml = `
+                        <div class="comment-item">
+                            <img src="${currentUser.avatar}" alt="${currentUser.name}" class="comment-avatar">
+                            <div class="comment-content">
+                                <div class="comment-author">${currentUser.name}</div>
+                                <div class="comment-text">${text}</div>
+                                <div class="comment-time">just now</div>
+                            </div>
+                        </div>
+                    `;
+                    
+                    if (commentsList.innerHTML.includes('No comments yet')) {
+                        commentsList.innerHTML = newCommentHtml;
+                    } else {
+                        commentsList.innerHTML = newCommentHtml + commentsList.innerHTML;
+                    }
+                    
+                    showNotification('Comment added!', 'success');
+                } else {
+                    showNotification(newComment.error || 'Error adding comment', 'error');
+                }
+            } catch (error) {
+                console.error('Error adding comment:', error);
+                showNotification('Error adding comment', 'error');
+            }
+        }
+
+        // ============ UPLOAD FUNCTIONS ============
+
+        let selectedFile = null;
+
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                selectedFile = file;
+                
+                const preview = document.getElementById('filePreview');
+                preview.style.display = 'block';
+                
+                if (file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        preview.innerHTML = `<img src="${e.target.result}" class="preview-image" alt="Preview">`;
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    preview.innerHTML = `
+                        <div style="padding: 20px; background: #f3f4f6; border-radius: 10px;">
+                            <div>📁 ${file.name}</div>
+                            <div style="font-size: 12px; color: #6b7280;">${(file.size / 1024 / 1024).toFixed(2)} MB</div>
+                        </div>
+                    `;
+                }
+            }
+        }
+
+        async function uploadContent() {
+            if (!currentUser) {
+                showNotification('Please login to upload', 'error');
+                return;
+            }
+
+            if (!selectedFile) {
+                showNotification('Please select a file', 'error');
+                return;
+            }
+
+            const title = document.getElementById('uploadTitle').value;
+            const description = document.getElementById('uploadDescription').value;
+            const category = document.getElementById('uploadCategory').value;
+            const tags = document.getElementById('uploadTags').value;
+
+            if (!title || !description) {
+                showNotification('Please fill in all fields', 'error');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('media', selectedFile);
+            formData.append('title', title);
+            formData.append('description', description);
+            formData.append('category', category);
+            formData.append('tags', tags);
+
+            try {
+                const token = localStorage.getItem('token');
+                showNotification('Uploading...', 'info');
+                
+                const response = await fetch('/api/content', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showNotification('Content uploaded successfully!', 'success');
+                    
+                    // Reset form
+                    document.getElementById('uploadTitle').value = '';
+                    document.getElementById('uploadDescription').value = '';
+                    document.getElementById('uploadTags').value = '';
+                    document.getElementById('filePreview').innerHTML = '';
+                    document.getElementById('filePreview').style.display = 'none';
+                    selectedFile = null;
+                    document.getElementById('fileInput').value = '';
+                    
+                    // Refresh views
+                    loadStats();
+                    loadHomeContent();
+                    showSection('explore');
+                } else {
+                    showNotification(data.error || 'Upload failed', 'error');
+                }
+            } catch (error) {
+                console.error('Upload error:', error);
+                showNotification('Network error during upload', 'error');
+            }
+        }
+
+        // ============ UTILITY FUNCTIONS ============
+
+        function timeAgo(timestamp) {
+            if (!timestamp) return 'just now';
+            const seconds = Math.floor((new Date() - new Date(timestamp)) / 1000);
+            
+            if (seconds < 60) return 'just now';
+            if (seconds < 3600) return Math.floor(seconds / 60) + ' minutes ago';
+            if (seconds < 86400) return Math.floor(seconds / 3600) + ' hours ago';
+            return Math.floor(seconds / 86400) + ' days ago';
+        }
+
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            
+            document.getElementById(sectionId).classList.add('active');
+            
+            const activeLink = Array.from(document.querySelectorAll('.nav-link')).find(
+                link => link.textContent.toLowerCase().includes(sectionId)
+            );
+            if (activeLink) activeLink.classList.add('active');
+
+            switch(sectionId) {
+                case 'home':
+                    loadHomeContent();
+                    break;
+                case 'explore':
+                    loadExploreContent();
+                    break;
+                case 'creators':
+                    loadCreators();
+                    break;
+                case 'profile':
+                    loadProfile();
+                    break;
+            }
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.getElementById('notification');
+            notification.innerHTML = `
+                <div style="font-size: 20px;">
+                    ${type === 'success' ? '✅' : type === 'error' ? '❌' : 'ℹ️'}
+                </div>
+                <div>${message}</div>
+            `;
+            notification.className = `notification ${type}`;
+            notification.style.display = 'flex';
+
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+
+        // ============ INITIALIZATION ============
+
+        window.addEventListener('load', () => {
+            const token = localStorage.getItem('token');
+            const savedUser = localStorage.getItem('user');
+            
+            if (token && savedUser) {
+                currentUser = JSON.parse(savedUser);
+                document.getElementById('loginContainer').style.display = 'none';
+                document.getElementById('platformContainer').style.display = 'block';
+                updateHeader();
+                loadStats();
+                loadHomeContent();
+                showSection('home');
+            }
+        });
+    </script>
+</body>
+</html>
